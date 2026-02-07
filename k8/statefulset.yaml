@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: fsl-app
+  namespace: production
+spec:
+  serviceName: fsl-service
+  replicas: 3
+  selector:
+    matchLabels:
+      app: fsl
+  template:
+    metadata:
+      labels:
+        app: fsl
+    spec:
+      containers:
+        - name: fsl-container
+          image: fsl-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
